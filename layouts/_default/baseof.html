@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+{{ partial "head.html" . }}
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to content</a>
+
+<div class="backdrop" aria-hidden="true">
+  <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+    <defs>
+      <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <stop offset="0%" stop-color="#fbbf24" stop-opacity="0"/>
+        <stop offset="50%" stop-color="#fbbf24" stop-opacity="0.9"/>
+        <stop offset="100%" stop-color="#2dd4bf" stop-opacity="0"/>
+      </linearGradient>
+    </defs>
+    <path class="signal-path" d="M-40 180 H380 L450 250 H980 L1060 170 H1480"/>
+    <path class="signal-pulse" d="M-40 180 H380 L450 250 H980 L1060 170 H1480"/>
+    <path class="signal-path" d="M-40 620 H290 L360 540 H860 L950 630 H1480"/>
+    <path class="signal-pulse p2" d="M-40 620 H290 L360 540 H860 L950 630 H1480"/>
+  </svg>
+</div>
+
+{{ partial "header.html" . }}
+
+<main id="main">
+{{ block "main" . }}{{ end }}
+</main>
+
+{{ partial "footer.html" . }}
+
+<script>
+(() => {
+  const btn = document.querySelector('.menu-toggle');
+  const menu = document.getElementById('nav-menu');
+  if (!btn || !menu) return;
+  btn.addEventListener('click', () => {
+    const open = menu.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+})();
+</script>
+</body>
+</html>
