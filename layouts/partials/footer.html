@@ -1,0 +1,10 @@
+<footer>
+  <div class="foot-inner">
+    <span><strong>{{ site.Title }}</strong> · © {{ now.Year }} · built with <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></span>
+    <div class="foot-links">
+      {{- range site.Params.socialIcons }}
+      <a href="{{ .url }}" target="_blank" rel="noopener me">{{ .name }}</a>
+      {{- end }}
+    </div>
+  </div>
+</footer>
