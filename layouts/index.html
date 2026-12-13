@@ -1,47 +1,26 @@
 {{ define "main" }}
 {{- $posts := where site.RegularPages "Section" "posts" }}
-<section class="wrap hero">
-  <div class="hero-main">
-    <span class="kicker"><span class="live-dot" aria-hidden="true"></span>blog.phelanenda.com</span>
-    <h1>Hi, I'm Enda. I write about <span class="accent">building software</span> and the habits behind it.</h1>
-    <p class="hero-copy">{{ site.Params.tagline }} Every now and then I write up what I've learned here. I'm always up for a chat, so reach out on any of the links below.</p>
-    <div class="hero-actions">
-      <a class="chip-btn primary lg" href="{{ "posts/" | relURL }}">Read the writing <span aria-hidden="true">→</span></a>
-      {{- range site.Params.socialIcons }}
-      <a class="chip-btn lg" href="{{ .url }}" target="_blank" rel="noopener me">{{ .name }}</a>
-      {{- end }}
+<section class="intro" id="about">
+  <div class="wrap">
+    <img class="avatar" src="{{ site.Params.avatar }}" alt="Photo of {{ site.Params.author }}" width="148" height="148">
+    <div>
+      <h1>Hi, I'm Enda. I write about <em>building software</em> and the habits behind it.</h1>
+      <p>{{ site.Params.tagline }} Every now and then I write up what I've learned here. I'm always up for a chat, so don't be a stranger.</p>
+      {{ partial "elsewhere.html" . }}
     </div>
   </div>
-
-  <aside class="term" aria-label="Site stats">
-    <div class="term-bar">
-      <span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span>
-      <span class="mono">~/blog</span>
-    </div>
-    <pre class="term-body mono"><span class="prompt">$</span> whoami
-<span class="out">enda phelan · software engineer</span>
-<span class="prompt">$</span> ls posts/ | wc -l
-<span class="out">{{ len $posts }}</span>
-<span class="prompt">$</span> cat interests.txt
-<span class="out">developer experience
-api design
-open source
-getting things done</span>
-<span class="prompt">$</span> <span class="cursor" aria-hidden="true"></span></pre>
-  </aside>
 </section>
 
-<section class="section-divider">
+<section class="section">
   <div class="wrap">
-    <span class="kicker teal">Latest writing</span>
-    <h2>Recent posts</h2>
-    <div class="post-grid">
+    <h2 class="section-title">Recent writing</h2>
+    <ul class="post-list">
       {{- range first 6 $posts }}
-      {{ partial "post-card.html" . }}
+      {{ partial "post-item.html" . }}
       {{- end }}
-    </div>
+    </ul>
     {{- if gt (len $posts) 6 }}
-    <p class="more"><a class="chip-btn" href="{{ "posts/" | relURL }}">All posts →</a></p>
+    <p class="more"><a href="{{ "posts/" | relURL }}">All posts →</a></p>
     {{- end }}
   </div>
 </section>

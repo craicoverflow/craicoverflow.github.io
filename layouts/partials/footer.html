@@ -1,6 +1,6 @@
-<footer>
-  <div class="foot-inner">
-    <span><strong>{{ site.Title }}</strong> · © {{ now.Year }} · built with <a href="https://gohugo.io" target="_blank" rel="noopener">Hugo</a></span>
+<footer class="site-foot">
+  <div class="wrap">
+    <span>© {{ now.Year }} {{ site.Params.author }} · Thanks for reading.</span>
     <div class="foot-links">
       {{- range site.Params.socialIcons }}
       <a href="{{ .url }}" target="_blank" rel="noopener me">{{ .name }}</a>

@@ -1,14 +1,7 @@
 {{ define "main" }}
 <article class="post">
-  <header class="post-head">
-    <a class="back mono" href="{{ "posts/" | relURL }}">← All writing</a>
-    <div class="post-meta mono">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time>
-      <span class="dot" aria-hidden="true">·</span>
-      <span>{{ .ReadingTime }} min read</span>
-      <span class="dot" aria-hidden="true">·</span>
-      <span>{{ .WordCount }} words</span>
-    </div>
+  <header class="post-head narrow">
+    <div class="small-caps"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time> · {{ .ReadingTime }} min read</div>
     <h1>{{ .Title }}</h1>
   </header>
 
@@ -18,38 +11,41 @@
   </figure>
   {{- end }}
 
-  <div class="prose">
-    {{ .Content }}
-  </div>
+  <div class="narrow">
+    <div class="prose">
+      {{ .Content }}
+    </div>
 
-  <footer class="post-foot">
+    <aside class="author-card">
+      <img src="{{ site.Params.avatar }}" alt="" width="72" height="72" loading="lazy">
+      <div>
+        <h2>Written by {{ site.Params.author }}</h2>
+        <p>{{ site.Params.tagline }}</p>
+        {{ partial "elsewhere.html" . }}
+      </div>
+    </aside>
+
+    {{- $pages := where site.RegularPages "Section" "posts" }}
+    {{- $prev := $pages.Next . }}
+    {{- $next := $pages.Prev . }}
+    {{- if or $prev $next }}
+    <nav class="post-nav" aria-label="More posts">
+      {{- with $prev }}
+      <a href="{{ .RelPermalink }}"><span class="label">← Older</span><span class="t">{{ .Title }}</span></a>
+      {{- end }}
+      {{- with $next }}
+      <a class="next" href="{{ .RelPermalink }}"><span class="label">Newer →</span><span class="t">{{ .Title }}</span></a>
+      {{- end }}
+    </nav>
+    {{- end }}
+
     {{- with site.Params.editPost.URL }}
-    <a class="chip-btn" href="{{ . }}/{{ $.File.Path }}" target="_blank" rel="noopener">Suggest changes ↗</a>
+    <p class="post-foot">Spotted a mistake? <a href="{{ . }}/{{ $.File.Path }}" target="_blank" rel="noopener">Suggest a change</a>.</p>
     {{- end }}
-  </footer>
 
-  {{- $pages := where site.RegularPages "Section" "posts" }}
-  {{- $prev := $pages.Next . }}
-  {{- $next := $pages.Prev . }}
-  {{- if or $prev $next }}
-  <nav class="post-nav" aria-label="More posts">
-    {{- with $prev }}
-    <a class="post-nav-card" href="{{ .RelPermalink }}">
-      <span class="mono dim">← Older</span>
-      <span class="t">{{ .Title }}</span>
-    </a>
-    {{- else }}<span></span>{{ end }}
-    {{- with $next }}
-    <a class="post-nav-card next" href="{{ .RelPermalink }}">
-      <span class="mono dim">Newer →</span>
-      <span class="t">{{ .Title }}</span>
-    </a>
-    {{- end }}
-  </nav>
-  {{- end }}
-
-  <section class="comments" aria-label="Comments">
-    {{ partial "comments.html" . }}
-  </section>
+    <section class="comments" aria-label="Comments">
+      {{ partial "comments.html" . }}
+    </section>
+  </div>
 </article>
 {{ end }}
