@@ -26,6 +26,7 @@ markup:
 params:
     description: "Notes on software engineering, developer experience and getting things done, by Enda Phelan."
     author: Enda Phelan
+    avatar: "https://github.com/craicoverflow.png"
     tagline: "Software engineer building open source developer tools, with a soft spot for API design and developer experience."
     DateFormat: "2 Jan 2006"
     editPost:
@@ -42,6 +43,10 @@ params:
 
 menu:
     main:
+        - identifier: about
+          name: About
+          url: /#about
+          weight: 5
         - identifier: posts
           name: Writing
           url: /posts/

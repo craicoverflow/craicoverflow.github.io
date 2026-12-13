@@ -1,22 +1,22 @@
 {{ define "main" }}
-<section class="wrap list-head">
-  <span class="kicker sky">Archive</span>
-  <h1>{{ if eq .Section "posts" }}Writing{{ else }}{{ .Title }}{{ end }}</h1>
-  <p class="section-lead">{{ with .Content }}{{ . }}{{ else }}Everything I've published, newest first.{{ end }}</p>
-
-  {{- $paginator := .Paginate .RegularPages.ByDate.Reverse }}
-  <div class="post-grid">
-    {{- range $paginator.Pages }}
-    {{ partial "post-card.html" . }}
+<section class="section">
+  <div class="wrap">
+    <header class="page-head">
+      <h1>{{ if eq .Section "posts" }}Writing{{ else }}{{ .Title }}{{ end }}</h1>
+      <p>{{ with .Content }}{{ . }}{{ else }}Everything I've written, newest first.{{ end }}</p>
+    </header>
+    {{- $paginator := .Paginate .RegularPages.ByDate.Reverse }}
+    <ul class="post-list">
+      {{- range $paginator.Pages }}
+      {{ partial "post-item.html" . }}
+      {{- end }}
+    </ul>
+    {{- if gt $paginator.TotalPages 1 }}
+    <nav class="pager" aria-label="Pagination">
+      <span>{{ with $paginator.Prev }}<a href="{{ .URL }}">← Newer</a>{{ end }}</span>
+      <span>{{ with $paginator.Next }}<a href="{{ .URL }}">Older →</a>{{ end }}</span>
+    </nav>
     {{- end }}
   </div>
-
-  {{- if gt $paginator.TotalPages 1 }}
-  <nav class="pager" aria-label="Pagination">
-    {{- with $paginator.Prev }}<a class="chip-btn" href="{{ .URL }}">← Newer</a>{{ end }}
-    <span class="mono dim">{{ $paginator.PageNumber }} / {{ $paginator.TotalPages }}</span>
-    {{- with $paginator.Next }}<a class="chip-btn" href="{{ .URL }}">Older →</a>{{ end }}
-  </nav>
-  {{- end }}
 </section>
 {{ end }}

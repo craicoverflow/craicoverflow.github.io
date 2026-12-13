@@ -1,0 +1,12 @@
+<li class="post-item">
+  <a href="{{ .RelPermalink }}">
+    <div>
+      <h3>{{ .Title }}</h3>
+      <p>{{ .Summary | plainify | truncate 180 }}</p>
+      <div class="meta small-caps"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format site.Params.DateFormat }}</time> · {{ .ReadingTime }} min read</div>
+    </div>
+    {{- with .Params.cover.image }}
+    <img src="{{ . }}" alt="" loading="lazy">
+    {{- end }}
+  </a>
+</li>
